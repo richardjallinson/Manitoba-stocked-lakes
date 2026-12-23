@@ -13,7 +13,7 @@ no signal.
 | File | Records | Source |
 |---|---|---|
 | `manitoba-stocking.json` | 12,829 | Manitoba_Waterbody_Stocking_Records |
-| `manitoba-waterbodies.json` | 920 | Manitoba_Waterbody_Data |
+| `manitoba-waterbodies.json` | 919 | Manitoba_Waterbody_Data |
 | `manitoba-access.json` | 212 | Manitoba_Waterbody_Entry_Points |
 
 Published by the Province of Manitoba under the **OpenMB Information and Data
@@ -38,7 +38,7 @@ Stocking, waterbody and access data are bundled, not fetched.
 
 ## Status
 
-Version **mb1c**. Working end to end on Manitoba data.
+Version **mtb-v1p**. Working end to end on Manitoba data.
 
 Outstanding:
 

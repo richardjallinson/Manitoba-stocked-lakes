@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#13263C">
-<meta name="description" content="Find Manitoba stocked lakes by distance, species and stocking year, then check fishing regulations, access points, weather and consumption advice.">
+<meta name="description" content="Find Manitoba stocked lakes by distance, species and stocking year, then check access points, weather and maps.">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta name="apple-mobile-web-app-title" content="Manitoba Lakes">
@@ -13,7 +13,7 @@
 <title>Manitoba Stocked Lakes</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="stylesheet" href="styles.css">
-<link rel="stylesheet" href="vendor/leaflet/leaflet.css" onerror="window.__leafletCssFailed=1">
+<link rel="stylesheet" href="vendor/leaflet/leaflet.css">
 </head>
 <body>
 <!-- The splash. Painted before any script runs, sitting over everything, so
@@ -231,22 +231,9 @@
   <div id="helpContent"></div>
 </div></div>
 
-<!-- Leaflet: bundled copy first. If vendor/ hasn't been populated
-     (scripts/fetch-vendor.sh), fall back to the CDN so the app still runs.
-     For an App Store build the vendored copy MUST be present - a remote
-     script breaks offline use and App Review guideline 2.5.2. -->
+<!-- Leaflet: the bundled copy only. mtb-v1p removed the CDN fallback that
+     used to sit here: the app must never download code (App Review 2.5.2),
+     and the vendored copy ships in every build. -->
 <script src="vendor/leaflet/leaflet.js"></script>
-<script>
-if(!window.L){
-  document.write('<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">');
-  document.write('<scr'+'ipt src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"><\/scr'+'ipt>');
-}
-</script>
-<script>
-if(window.__leafletCssFailed && window.L){
-  var lc=document.createElement("link");lc.rel="stylesheet";
-  lc.href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css";document.head.appendChild(lc);
-}
-</script>
 <script src="app.js"></script>
 </body></html>

@@ -5,7 +5,7 @@ const I18N={
   fishPresentHead:"Fish species present",
   fishPresentSub:"Species recorded in Manitoba's waterbody data.",
   fishPresentSeparate:"Separate from the stocking history below.",
-  fishPresentTap:"Tap one for its limits and season.",
+  fishPresentTap:"Tap one for a link to the current rules.",
   // The netting-survey card. It sits next to "Fish species present" and was
   // reading as the same list twice: same lake, overlapping species, no stated
   // difference. Presence is Manitoba's summary of what lives in the waterbody;
@@ -150,7 +150,7 @@ const I18N={
   otherSpecies:"Other…",
   noSpeciesListNote:"No species are on record for this lake, so type what you caught.",
   saveCatchLocation:"Save current catch location",
-  checkEatingAdvice:"Check the eating advice for this lake",
+  checkEatingAdvice:"Check Manitoba\u2019s fish consumption guidance",
   advLoading:"Consumption-advisory data is loading.",
   advMulti:"",
   advNone:"",
@@ -203,7 +203,7 @@ const I18N={
   trailReadyToSave:"Name it and save to keep this trail.",
   lakeOne:"lake",lakeMany:"lakes",
   dbLoadErrTitle:"Manitoba lake database didn't load.",
-  dbLoadErrBody:"Reload the app and try again. Saved lakes and regulations are still available.",
+  dbLoadErrBody:"Reload the app and try again. Your saved lakes and trips are still on this device.",
   viewOnMap:"View on map",
   noCatchLocation:"No location recorded",
   saveCatchAsSpot:"Mark this spot",
@@ -214,13 +214,19 @@ const I18N={
   conservationLimit:"Conservation limit",season:"Season",verify:"Verify Current Manitoba Rule",
   weatherTitle:"Weather & Fishing Conditions",refreshAlerts:"Refresh Alerts",
   noAlert:"No active Environment Canada alert was returned for the lake area.",
+  checkingAlerts:"Checking Environment Canada alerts\u2026",alertsUnavailable:"Weather alerts unavailable right now",
+  stockingRecordsLbl:"Stocking records",stockingLbl:"Stocking",distanceFromYou:"Distance from you",
+  fishingDivision:"Fishing division",waterbodyIdLbl:"Waterbody ID",startTripBtn:"Start a fishing trip",
+  stockingHistory:"Stocking History",fishingInfo:"Fishing information",
+  fishingInfoText:"Stocking records are useful planning information, but fishing seasons, limits and exceptions can change. Check Manitoba\u2019s current regulations before fishing.",
+  buyLicence:"Buy a Manitoba angling licence",getDirections:"Get Directions",privacyPolicy:"Privacy policy",
   language:"Language",english:"English",french:"Français",viewLake:"View Lake →",
   matchingStocked:"Matching fish stocked",mostRecent:"Most recent stocking",
   specialRule:"Special lake rule",officialRequired:"Official Manitoba rule required",
   tagline:"Find stocked lakes. Know the rules. Plan the trip.",
   help:"Help",about:"About",startExploring:"Start Exploring",
   onboardTitle:"Find your next Manitoba fishing lake",
-  onboardText:"Search by distance, species and stocking history, then check regulations, access, weather and eating advice before you go.",
+  onboardText:"Search by distance, species and stocking history, then check access, weather and maps before you go.",
   onboard1:"Choose a distance and species",onboard2:"Compare stocked lakes",onboard3:"Open a lake and verify the current rules",
   helpTitle:"Help & About",helpFind:"Find Fish",helpFindText:"Use your location, distance, species, stocking year and quantity filters to find stocked lakes.",
   helpRules:"Regulations",helpRulesText:"This app does not show Manitoba catch limits, seasons or size restrictions. Manitoba publishes them in the Anglers’ Guide, a PDF organised by fishing division and by named waterbody, and it is not machine-readable. Rather than guess a limit, the app links you straight to the Guide.",
@@ -280,7 +286,7 @@ const I18N={
   expandMap:"Expand map",closeMap:"Close full screen",
   tilesOffline:"Map tiles unavailable offline \u2014 everything else still works.",tapMarker:"Tap a marker for details",loading:"Loading\u2026",
   baseHint:"Tap Map or Topo to change the view.",
-  tilesSlow:"Topo and Depth pull live map imagery and can take a moment to load, especially the first time.",
+  tilesSlow:"Topo pulls live map imagery and can take a moment to load, especially the first time.",
   findMe:"Find me",
   goToMap:"Go To Map",
   trailOn:"Trail: On",
@@ -323,8 +329,8 @@ const I18N={
   trackingOn:"Track: On",
   trackingOff:"Track: Off",
   officialSources:"Official Manitoba sources",
-  regsSummaryNote:"Regulations in this app are a summary. These are the authoritative sources \u2014 open them before you fish.",
-  regsSummaryTitle:"Fishing Regulations Summary",regsSummarySub:"Seasons, limits and slot sizes by zone",
+  regsSummaryNote:"This app does not reproduce Manitoba\u2019s catch limits or seasons. These are the authoritative sources \u2014 open them before you fish.",
+  regsSummaryTitle:"Manitoba Anglers\u2019 Guide",regsSummarySub:"Seasons, limits and size restrictions by fishing division",
   licences:"Fishing licences",licencesSub:"Buy or renew a Manitoba angling licence",
   eatingGuide:"Eating fish caught in Manitoba",eatingGuideSub:"Mercury and contaminant guidance",
   ecWeather:"Environment Canada weather",ecWeatherSub:"Forecasts and marine warnings",
@@ -337,7 +343,7 @@ const I18N={
   settings:"Settings",helpAbout:"Help and about",withinKm:"Within {n} km",
   regsEnglishNote:"Manitoba publishes the Anglers’ Guide in English.",
   stockingData:"Stocking data",
-  stockingDataNote:"Bundled with the app, so it opens without a network. Check Manitoba for newer records whenever you have a signal.",
+  stockingDataNote:"Bundled with the app, so it opens without a network. Newer records arrive with app updates.",
   checkStockings:"Check for new stockings",checkingStockings:"Checking…",
   asOf:"Manitoba stocking data as of",liveData:"Manitoba stocking data, loaded live."
  },
@@ -346,7 +352,7 @@ const I18N={
   fishPresentHead:"Esp\u00e8ces de poissons pr\u00e9sentes",
   fishPresentSub:"Esp\u00e8ces r\u00e9pertori\u00e9es dans les donn\u00e9es sur les plans d'eau du Manitoba.",
   fishPresentSeparate:"Distinct de l'historique d'ensemencement ci-dessous.",
-  fishPresentTap:"Touchez une esp\u00e8ce pour conna\u00eetre ses limites et sa saison.",
+  fishPresentTap:"Touchez une esp\u00e8ce pour un lien vers les r\u00e8gles en vigueur.",
   surveyNone:"Aucun relev\u00e9 de poissons n'a \u00e9t\u00e9 publi\u00e9 pour ce plan d'eau. Cela signifie qu'il n'y a pas de donn\u00e9es, et non que le lac est vide.",
   surveyForageOnly:"Ce lac a fait l'objet d'un relev\u00e9, mais les seules esp\u00e8ces r\u00e9pertori\u00e9es \u00e9taient des poissons-app\u00e2ts et des poissons fourrages, que cette application ne r\u00e9pertorie pas. Il s'agit du relev\u00e9 des captures de l'\u00e9quipe, et non d'un portrait complet du lac.",
   surveyUnidentified:"Ce lac a fait l'objet d'un relev\u00e9, mais les donn\u00e9es ne pr\u00e9cisent pas l'esp\u00e8ce \u2014 seulement la famille ou le genre. Il y a des poissons ici; les donn\u00e9es du Manitoba ne disent pas lesquels.",
@@ -488,7 +494,7 @@ const I18N={
   otherSpecies:"Autre…",
   noSpeciesListNote:"Aucune espèce n’est répertoriée pour ce lac; inscrivez votre prise.",
   saveCatchLocation:"Enregistrer la position de la prise",
-  checkEatingAdvice:"Consultez les conseils de consommation pour ce lac",
+  checkEatingAdvice:"Consultez les conseils de consommation du Manitoba",
   advLoading:"Les donn\u00e9es sur les avis de consommation se chargent\u2026",
   advMulti:"",
   advNone:"",
@@ -510,7 +516,7 @@ const I18N={
   saveTripNotes:"Enregistrer les notes",
   notesSaved:"Notes enregistrées.",
   endTrip:"Terminer la sortie",
-  chk_licence:"Permis de pêche / Carte Plein air",
+  chk_licence:"Permis de pêche du Manitoba",
   chk_rodReel:"Cannes et moulinets",
   chk_tackle:"Coffre à pêche",
   chk_lineHooks:"Fil et hameçons de rechange",
@@ -541,7 +547,7 @@ const I18N={
   trailReadyToSave:"Nommez-le et enregistrez-le pour le conserver.",
   lakeOne:"lac",lakeMany:"lacs",
   dbLoadErrTitle:"La base de donn\u00e9es des lacs du Manitoba n'a pas pu \u00eatre charg\u00e9e.",
-  dbLoadErrBody:"Rechargez l'application et r\u00e9essayez. Les lacs enregistr\u00e9s et les r\u00e8glements restent disponibles.",
+  dbLoadErrBody:"Rechargez l'application et r\u00e9essayez. Vos lacs enregistr\u00e9s et vos sorties sont toujours sur cet appareil.",
   viewOnMap:"Voir sur la carte",
   noCatchLocation:"Aucune position enregistr\u00e9e",
   saveCatchAsSpot:"Marquer ce lieu",
@@ -552,13 +558,19 @@ const I18N={
   conservationLimit:"Limite de conservation",season:"Saison",verify:"Vérifier le règlement actuel du Manitoba",
   weatherTitle:"Météo et conditions de pêche",refreshAlerts:"Actualiser les alertes",
   noAlert:"Aucune alerte active d’Environnement Canada n’a été retournée pour le secteur du lac.",
+  checkingAlerts:"V\u00e9rification des alertes d'Environnement Canada\u2026",alertsUnavailable:"Alertes m\u00e9t\u00e9o indisponibles pour le moment",
+  stockingRecordsLbl:"Ensemencements consign\u00e9s",stockingLbl:"Ensemencement",distanceFromYou:"Distance de vous",
+  fishingDivision:"Division de p\u00eache",waterbodyIdLbl:"Identifiant du plan d'eau",startTripBtn:"Commencer une sortie de p\u00eache",
+  stockingHistory:"Historique d'ensemencement",fishingInfo:"Renseignements sur la p\u00eache",
+  fishingInfoText:"Les donn\u00e9es d'ensemencement aident \u00e0 planifier, mais les saisons, les limites et les exceptions peuvent changer. V\u00e9rifiez les r\u00e8glements en vigueur au Manitoba avant de p\u00eacher.",
+  buyLicence:"Acheter un permis de p\u00eache du Manitoba",getDirections:"Itin\u00e9raire",privacyPolicy:"Politique de confidentialit\u00e9",
   language:"Langue",english:"English",french:"Français",viewLake:"Voir le lac →",
   matchingStocked:"Poissons ensemencés correspondants",mostRecent:"Ensemencement le plus récent",
   specialRule:"Règle spéciale pour ce plan d’eau",officialRequired:"Règlement officiel du Manitoba requis",
   tagline:"Trouvez des lacs ensemencés. Connaissez les règles. Planifiez votre sortie.",
   help:"Aide",about:"À propos",startExploring:"Commencer",
   onboardTitle:"Trouvez votre prochain lac de pêche au Manitoba",
-  onboardText:"Recherchez par distance, espèce et historique d’ensemencement, puis vérifiez les règlements, l’accès, la météo et les conseils de consommation.",
+  onboardText:"Recherchez par distance, espèce et historique d’ensemencement, puis vérifiez l’accès, la météo et les cartes avant de partir.",
   onboard1:"Choisissez une distance et une espèce",onboard2:"Comparez les lacs ensemencés",onboard3:"Ouvrez un lac et vérifiez les règles actuelles",
   helpTitle:"Aide et à propos",helpFind:"Trouver du poisson",helpFindText:"Utilisez votre position, la distance, l’espèce, l’année et la quantité d’ensemencement pour trouver des lacs.",
   helpRules:"Règlements",helpRulesText:"Cette application n’affiche pas les limites de prises, les saisons ni les restrictions de taille du Manitoba. Le Manitoba les publie dans son guide de pêche, un PDF organisé par division de pêche. L’application ne devine aucune limite : elle vous renvoie directement au guide.",
@@ -618,7 +630,7 @@ const I18N={
   expandMap:"Agrandir la carte",closeMap:"Quitter le plein \u00e9cran",
   tilesOffline:"Tuiles de carte indisponibles hors ligne \u2014 tout le reste fonctionne.",tapMarker:"Touchez un rep\u00e8re pour les d\u00e9tails",loading:"Chargement\u2026",
   baseHint:"Touchez Carte ou Topo pour changer l'affichage.",
-  tilesSlow:"Topo et Profondeur chargent des images cartographiques en direct et peuvent prendre un moment, surtout la premi\u00e8re fois.",
+  tilesSlow:"Topo charge des images cartographiques en direct et peut prendre un moment, surtout la premi\u00e8re fois.",
   findMe:"Me trouver",
   goToMap:"Voir la carte",
   trailOn:"Trac\u00e9\u202f: activ\u00e9",
@@ -660,9 +672,9 @@ const I18N={
   trackingOn:"Suivi\u202f: activ\u00e9",
   trackingOff:"Suivi\u202f: d\u00e9sactiv\u00e9",
   officialSources:"Sources officielles du Manitoba",
-  regsSummaryNote:"Les r\u00e8glements pr\u00e9sent\u00e9s ici sont un r\u00e9sum\u00e9. Voici les sources officielles \u2014 consultez-les avant de p\u00eacher.",
-  regsSummaryTitle:"R\u00e9sum\u00e9 des r\u00e8glements de p\u00eache",regsSummarySub:"Saisons, limites et fourchettes de taille par zone",
-  licences:"Permis de p\u00eache",licencesSub:"Acheter ou renouveler une Carte Plein air et un permis",
+  regsSummaryNote:"Cette application ne reproduit pas les limites de prise ni les saisons du Manitoba. Voici les sources officielles \u2014 consultez-les avant de p\u00eacher.",
+  regsSummaryTitle:"Guide de la p\u00eache sportive du Manitoba",regsSummarySub:"Saisons, limites et restrictions de taille par division de p\u00eache",
+  licences:"Permis de p\u00eache",licencesSub:"Acheter ou renouveler un permis de p\u00eache du Manitoba",
   eatingGuide:"Consommation du poisson p\u00each\u00e9 au Manitoba",eatingGuideSub:"Conseils sur le mercure et les contaminants",
   ecWeather:"M\u00e9t\u00e9o d'Environnement Canada",ecWeatherSub:"Pr\u00e9visions et avertissements maritimes",
   openData:"Donn\u00e9es ouvertes du Manitoba",openDataSub:"Les jeux de donn\u00e9es derri\u00e8re cette application",
@@ -674,7 +686,7 @@ const I18N={
   settings:"Param\u00e8tres",helpAbout:"Aide et \u00e0 propos",withinKm:"Dans un rayon de {n}\u00a0km",
   regsEnglishNote:"Le Manitoba publie son guide de p\u00eache en anglais.",
   stockingData:"Donn\u00e9es d'ensemencement",
-  stockingDataNote:"Incluses dans l'application, qui s'ouvre donc sans réseau. Vérifiez auprès du Manitoba s'il y a de nouvelles données lorsque vous avez du signal.",
+  stockingDataNote:"Incluses dans l'application, qui s'ouvre donc sans réseau. Les nouvelles données arrivent avec les mises à jour de l'application.",
   checkStockings:"Vérifier les nouveaux ensemencements",checkingStockings:"Vérification…",
   asOf:"Données d'ensemencement du Manitoba au",liveData:"Données d'ensemencement du Manitoba, chargées en direct."
  }
@@ -723,20 +735,21 @@ function translateStaticUI(){
  const ox=$("onboardText");if(ox)ox.textContent=t("onboardText");
 }
 
-const APP_VERSION="mtb-v1o";
-const API="https://services1.arcgis.com/TJH5KDher0W13Kgo/ArcGIS/rest/services/FishStockingDataForRecreationalPurposes/FeatureServer/0/query";
+const APP_VERSION="mtb-v1p";
 const FMZ_API="https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open07/MapServer/14/query";
 const MB_ANGLERS_GUIDE="https://www.gov.mb.ca/nrnd/fish-wildlife/pubs/fish_wildlife/fish/angling-guide.pdf";
 const MB_FISHING_HOME="https://www.gov.mb.ca/nrnd/fish-wildlife/fish/angling/index.html";
 const MB_CONTAM_FISH="https://www.manitoba.ca/sd/water/lakes-beaches-rivers/contam-fish/index.html";
 const MB_LICENCE="https://www.manitobaelicensing.ca/";
+const PRIVACY_URL="https://manitoba-stocked-lakes.vercel.app/privacy.html";
 const SURVEY_API="https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open10/MapServer/18/query";
 const CAUGHT_API="https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open10/MapServer/16/query";
 const BATHY_URL="https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open01/MapServer";
 const BATHY_LAYER=30;
 let rows=[],lakes=[],shown=[],fmzFeatures=[],fmzLoaded=false,speciesLoaded=false,userLoc=null,currentView="explore";
-let trips=JSON.parse(localStorage.getItem("osl-trips")||"[]"),recentLakes=JSON.parse(localStorage.getItem("osl-recent")||"[]");
-let advisoryLocations=[],advisoriesLoaded=false,favoriteKeys=new Set(JSON.parse(localStorage.getItem("osl-favorites")||"[]"));
+function storedList(k){try{const v=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(v)?v:[]}catch(e){return []}}
+let trips=storedList("osl-trips"),recentLakes=storedList("osl-recent");
+let advisoryLocations=[],advisoriesLoaded=false,favoriteKeys=new Set(storedList("osl-favorites"));
 const $=id=>document.getElementById(id);
 
 /* ---------------------------------------------------------------------------
@@ -893,7 +906,7 @@ try{savedTrails=JSON.parse(localStorage.getItem("osl-saved-trails")||"[]")||[]}c
 let shownTrailIds=[];
 try{shownTrailIds=JSON.parse(localStorage.getItem("osl-trails-shown")||"[]")||[]}catch(e){shownTrailIds=[]}
 const savedTrailLines={main:{},detail:{}};
-function persistSavedTrails(){try{localStorage.setItem("osl-saved-trails",JSON.stringify(savedTrails))}catch(e){}}
+function persistSavedTrails(){try{localStorage.setItem("osl-saved-trails",JSON.stringify(savedTrails))}catch(e){}persistDurable()}
 function persistShown(){try{localStorage.setItem("osl-trails-shown",JSON.stringify(shownTrailIds))}catch(e){}}
 function drawSavedTrails(which,mapObj){
  if(!mapObj)return;
@@ -1036,9 +1049,9 @@ function lakeKeyForSpots(l){
  }catch(e){}
 })();
 function getSpots(lk){return savedSpots[lk]||[]}
-function setSpots(lk,spots){savedSpots[lk]=spots;try{localStorage.setItem("osl-spots",JSON.stringify(savedSpots))}catch(e){}}
+function setSpots(lk,spots){savedSpots[lk]=spots;try{localStorage.setItem("osl-spots",JSON.stringify(savedSpots))}catch(e){}persistDurable()}
 function getShownSpots(lk){return shownSpotIds[lk]||[]}
-function setShownSpots(lk,ids){shownSpotIds[lk]=ids;try{localStorage.setItem("osl-spots-shown",JSON.stringify(shownSpotIds))}catch(e){}}
+function setShownSpots(lk,ids){shownSpotIds[lk]=ids;try{localStorage.setItem("osl-spots-shown",JSON.stringify(shownSpotIds))}catch(e){}persistDurable()}
 /* Icon library for spots: what Navionics calls symbols. Each is a compact
    SVG path drawn in the chosen colour, so a "blue fish" and a "red fish"
    are the same shape in different category colours. */
@@ -1259,6 +1272,22 @@ function latToM(lat){
  const y=Math.log(Math.tan((90+lat)*Math.PI/360))/(Math.PI/180);
  return y*20037508.34/180;
 }
+/* Shared by the main map's expand button and every lake sheet's.
+   mtb-v1p: these declarations, the sheet-map state below and depthFt() were
+   deleted by mistake in mtb-v1n along with the Save-for-offline code that
+   sat beside them. app.js then threw at top level and nothing ran. */
+const EXPAND_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>',
+      COLLAPSE_ICON='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>';
+let detailMap=null,detailMarker=null,detailBase=null;
+/* Which lake the detail sheet is currently showing. */
+let detailLakeKey=null;
+/* Survey depths arrive in metres and are shown in whole feet. */
+function depthFt(m){
+ const n=Number(m);
+ if(!Number.isFinite(n)||n<=0)return null;
+ return Math.round(n*3.28084);
+}
+let detailContours=null;
 function loadDetailContours(){
  if(detailContours){try{detailMap.removeLayer(detailContours)}catch(e){}detailContours=null}
  return;
@@ -1735,7 +1764,7 @@ const SPECIES_FR={
  "Lake Trout":"Touladi","Aurora Trout":"Omble Aurora","Splake":"Truite moulac",
  "Arctic Char":"Omble chevalier","Atlantic Salmon":"Saumon atlantique",
  "Chinook Salmon":"Saumon quinnat","Coho Salmon":"Saumon coho","Pink Salmon":"Saumon rose",
- "Sockeye Salmon":"Saumon rouge","Arctic Grayling":"Corégone arctique",
+ "Sockeye Salmon":"Saumon rouge","Arctic Grayling":"Ombre arctique",
  // Whitefish and ciscoes
  "Lake Whitefish":"Grand corégone","Round Whitefish":"Ménomini rond",
  "Pygmy Whitefish":"Corégone nain","Cisco":"Cisco de lac","Lake Herring (Cisco)":"Cisco de lac",
@@ -1787,10 +1816,6 @@ function num(v){return Number(v||0).toLocaleString(appLang==="fr"?"fr-CA":"en-CA
 function rad(x){return x*Math.PI/180}
 function distance(a,b,c,d){const R=6371,x=rad(c-a),y=rad(d-b),q=Math.sin(x/2)**2+Math.cos(rad(a))*Math.cos(rad(c))*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(q))}
 function lakeKey(r){return String(r.Waterbody_Location_Identifier||"").trim()||[name(r),r.Geographic_Township,r.Latitude,r.Longitude].map(v=>String(v||"").trim().toLowerCase()).join("|")}
-async function fetchPage(offset){
- const p=new URLSearchParams({where:"1=1",outFields:"*",returnGeometry:"false",f:"json",resultOffset:String(offset),resultRecordCount:"1000",orderByFields:"Stocking_Year DESC"});
- const j=await fetch(API+"?"+p).then(r=>r.json()); if(j.error)throw Error(j.error.message); return j;
-}
 function mercatorToLatLon(x,y){
  const lon=x/20037508.34*180;
  let lat=y/20037508.34*180;
@@ -1996,12 +2021,10 @@ async function loadBundledStocking(){
  return expandStocking(j);
 }
 
-async function loadLiveStocking(){
- let all=[],offset=0,page=0;
- while(true){const j=await fetchPage(offset),batch=(j.features||[]).map(x=>x.attributes);all.push(...batch);$("count").textContent=`${t("loadingRecords")} ${num(all.length)} ${t("records")}`;page++;if(batch.length<1000||!j.exceededTransferLimit)break;offset+=batch.length;if(page>100)break}
- stockingBuilt="";        // live data has no snapshot date; it is today's
- return all;
-}
+/* MANITOBA (mtb-v1p): there is no live stocking fetch. The one inherited
+   from Ontario still pointed at Ontario's service, so "Check for new
+   stockings" replaced every Manitoba record with Ontario's. The bundled file
+   is the only source; if it fails to load the error screen says so. */
 
 /* Fades the splash and then removes it from the layout, so a transparent
    full-screen layer is not left swallowing every tap. Safe to call twice.
@@ -2092,8 +2115,7 @@ async function load(){
   // lake list: that was the source of the startup/species-search inconsistency.
   const waterPromise=beginWaterbodies();
   let all;
-  try{ all=await loadBundledStocking(); }
-  catch(e){ all=await loadLiveStocking(); }
+  all=await loadBundledStocking();
   const fullIndex=await waterPromise;
   if(!fullIndex||!fullIndex.length)throw new Error("Manitoba lake database unavailable");
   rows=all.filter(x=>x.Latitude&&x.Longitude);
@@ -2115,26 +2137,6 @@ async function load(){
  }
 }
 
-/* Settings → "Check for new stockings". The only thing that touches the live
-   API now, and only because someone asked it to. */
-async function refreshStockingFromAPI(){
- const btn=$("refreshStocking");
- if(btn){btn.disabled=true;btn.textContent=t("checkingStockings")}
- try{
-  const all=await loadLiveStocking();
-  const fresh=all.filter(x=>x.Latitude&&x.Longitude);
-  const added=fresh.length-rows.length;
-  rows=fresh;
-  afterStockingLoaded();
-  toast(added>0?`${num(added)} new stocking records.`
-       :added<0?"Manitoba’s records changed. Updated."
-       :"No new stocking records.");
- }catch(e){
-  toast("Couldn’t reach Manitoba’s stocking service.");
- }finally{
-  if(btn){btn.disabled=false;btn.textContent=t("checkStockings")}
- }
-}
 
 /* ---------------------------------------------------------------------------
    Waterbodies that are not stocked.
@@ -2875,10 +2877,32 @@ function mergeWaterbodies(){
  lakes=lakes.concat(added);
 }
 
+/* Manitoba's stocking rows each carry their own coordinates, and some are
+   wrong at the source: a latitude of -99.8, a longitude copied from another
+   lake. The lake used to be pinned wherever its first row said, which put
+   about thirty lakes hundreds of kilometres away. Now the pin is the
+   coordinate most of that lake's rows agree on, inside Manitoba; a tie goes
+   to whichever is nearer the province's own waterbody record. */
+function inManitoba(lat,lon){return lat>=48.9&&lat<=60.1&&lon>=-102.1&&lon<=-88.9}
+function lakePin(l){
+ const tally=new Map();
+ for(const r of l.records){
+  const la=Number(r.Latitude),lo=Number(r.Longitude);
+  if(!Number.isFinite(la)||!Number.isFinite(lo)||!inManitoba(la,lo))continue;
+  const k=la+","+lo,c=tally.get(k);
+  if(c)c.n++;else tally.set(k,{la,lo,n:1});
+ }
+ const wb=(waterbodies||[]).find(w=>String(w.lid||"")===String(l.waterbodyId||"")&&inManitoba(w.lat,w.lon));
+ const cands=[...tally.values()];
+ if(!cands.length)return wb?{la:wb.lat,lo:wb.lon}:null;
+ const top=Math.max(...cands.map(c=>c.n)),best=cands.filter(c=>c.n===top);
+ if(best.length>1&&wb)best.sort((a,b)=>distance(a.la,a.lo,wb.lat,wb.lon)-distance(b.la,b.lo,wb.lat,wb.lon));
+ return best[0];
+}
 function buildLakes(){
  const groups=new Map();
  rows.forEach(r=>{const k=lakeKey(r);if(!groups.has(k))groups.set(k,{key:k,records:[],name:name(r),lat:Number(r.Latitude),lon:Number(r.Longitude),township:r.Geographic_Township||"",district:r.MNRF_District||"",waterbodyId:r.Waterbody_Location_Identifier||""});groups.get(k).records.push(r)});
- lakes=[...groups.values()].map(l=>{l.records.sort((a,b)=>(b.Stocking_Year||0)-(a.Stocking_Year||0));l.latestYear=Math.max(...l.records.map(r=>Number(r.Stocking_Year)||0));l.species=[...new Set(l.records.map(r=>r.Species).filter(Boolean))].sort();l.observedSpecies=[];l.advisoryMatches=[];l.present=l.present||[];l.stocked=true;return l}).sort((a,b)=>b.latestYear-a.latestYear||a.name.localeCompare(b.name));
+ lakes=[...groups.values()].map(l=>{l.records.sort((a,b)=>(b.Stocking_Year||0)-(a.Stocking_Year||0));l.latestYear=Math.max(...l.records.map(r=>Number(r.Stocking_Year)||0));l.species=[...new Set(l.records.map(r=>r.Species).filter(Boolean))].sort();l.observedSpecies=[];l.advisoryMatches=[];l.present=l.present||[];l.stocked=true;const pin=lakePin(l);l.lat=pin?pin.la:NaN;l.lon=pin?pin.lo:NaN;return l}).filter(l=>Number.isFinite(l.lat)&&Number.isFinite(l.lon)).sort((a,b)=>b.latestYear-a.latestYear||a.name.localeCompare(b.name));
 }
 function updateDashboard(){
  const speciesCount=new Set(rows.map(r=>r.Species).filter(Boolean)).size;
@@ -3194,6 +3218,33 @@ const MB_REGS_UPDATED="2026-04-01";
 const ECCC_ALERTS_API="https://api.weather.gc.ca/collections/weather-alerts/items";
 const ECCC_WEATHER_HOME="https://weather.gc.ca/";
 
+/* Environment Canada active alerts for the area around a lake. Ported from
+   Ontario v7n in mtb-v1p: the weather card called this but it was never
+   brought across, so the box sat on "Checking..." forever. It throws on
+   failure so the caller can tell "checked, nothing active" from "could not
+   check". A quarter-degree box is roughly 25-30 km around the lake: alerts
+   are issued by region, so a point query would miss most of them. */
+async function weatherAlertsForLake(l){
+ if(!l||!isFinite(l.lat)||!isFinite(l.lon))throw new Error("no coordinates");
+ const d=0.25;
+ const bbox=[(l.lon-d).toFixed(4),(l.lat-d).toFixed(4),
+             (l.lon+d).toFixed(4),(l.lat+d).toFixed(4)].join(",");
+ const url=`${ECCC_ALERTS_API}?bbox=${encodeURIComponent(bbox)}&f=json&limit=20`;
+ const ctl=(typeof AbortController!=="undefined")?new AbortController():null;
+ const timer=ctl?setTimeout(()=>ctl.abort(),8000):null;
+ try{
+  const r=await fetch(url,ctl?{signal:ctl.signal}:undefined);
+  if(!r.ok)throw new Error("alerts HTTP "+r.status);
+  const j=await r.json();
+  const feats=Array.isArray(j&&j.features)?j.features:[];
+  /* The collection carries ended and cancelled bulletins too. */
+  return feats.filter(f=>{
+   const st=String(((f||{}).properties||{}).status||"").toLowerCase();
+   return st!=="ended"&&st!=="cancelled"&&st!=="canceled";
+  });
+ } finally { if(timer)clearTimeout(timer); }
+}
+
 
 function officialRuleSource(){return MB_ANGLERS_GUIDE}
 /* MANITOBA: the Ontario zone-rule engine is GONE, not disabled.
@@ -3238,6 +3289,10 @@ function regsStale(){
 /* One banner, used everywhere regulations are shown. Empty while current, so
    it costs nothing and cannot be forgotten in one place and not another. */
 function regsStaleNote(){
+ /* MANITOBA (mtb-v1p): always empty. The app shows no limits or seasons, so
+    there is nothing that can go stale; the banner would otherwise have
+    appeared on every lake sheet from 1 January. */
+ return "";
  if(!regsStale())return "";
  return `<div class="record staleRegs">${t("regsStale")
    .replace("{year}",regsYear())
@@ -3290,8 +3345,8 @@ const exactRuleCard=fullRegCard, regulationCard=fullRegCard;
 /* Ontario sport fish, for the species wheel. Every one of these resolves to a
    regulation category, so picking any of them can show a limit. Species the
    app discovers in stocking or survey data are merged in on top. */
-const SPORT_SPECIES=["Atlantic Salmon","Black Crappie","Bluegill","Brook Trout","Brown Trout",
- "Channel Catfish","Chinook Salmon","Coho Salmon","Lake Herring (Cisco)","Lake Sturgeon",
+const SPORT_SPECIES=["Black Crappie","Bluegill","Brook Trout","Brown Trout",
+ "Channel Catfish","Lake Sturgeon",
  "Lake Trout","Lake Whitefish","Largemouth Bass","Muskellunge","Northern Pike","Pumpkinseed",
  "Rainbow Trout","Sauger","Smallmouth Bass","Splake","Walleye","White Crappie","Yellow Perch"];
 
@@ -3449,27 +3504,27 @@ function detail(l){
  ${whereLine(l)}
  <div class="detailMapBlock"><div class="detailMapHead"><div class="baseSwitch detailBaseSwitch" role="group" aria-label="Basemap"><button type="button" data-dbase="map">${t("baseMap")}</button><button type="button" data-dbase="topo">${t("baseTopo")}</button></div></div>
  <div class="detailMapWrap"><div id="detailMap" role="img" aria-label="${t('lakeMapLabel')}"></div><button type="button" class="mapExpand detailMapExpand" aria-label="${t("expandMap")}">${EXPAND_ICON}</button></div></div>
- <div class="detailgrid">${l.stocked?`<div><small>Latest stocking</small><b>${esc(l.latestYear||"—")}</b></div><div><small>Stocking records</small><b>${l.records.length}</b></div>`:`<div><small>Stocking</small><b>Not stocked</b></div>`}${userLoc?`<div><small>Distance from you</small><b>${esc(distanceLabel(l))}</b></div>`:""}${l.district?`<div><small>Fishing division</small><b>${esc(l.district)}</b></div>`:""}
- <div><small>Waterbody ID</small><b>${esc(l.waterbodyId||"—")}</b></div></div>
+ <div class="detailgrid">${l.stocked?`<div><small>${t("latestStocking")}</small><b>${esc(l.latestYear||"—")}</b></div><div><small>${t("stockingRecordsLbl")}</small><b>${l.records.length}</b></div>`:`<div><small>${t("stockingLbl")}</small><b>${t("notStocked")}</b></div>`}${userLoc?`<div><small>${t("distanceFromYou")}</small><b>${esc(distanceLabel(l))}</b></div>`:""}${l.district?`<div><small>${t("fishingDivision")}</small><b>${esc(l.district)}</b></div>`:""}
+ <div><small>${t("waterbodyIdLbl")}</small><b>${esc(l.waterbodyId||"—")}</b></div></div>
  <a class="zoneAction" target="_blank" rel="noopener" href="${MB_ANGLERS_GUIDE}">${t("regsOpenGuide")}</a>
  ${regsStaleNote()}
 ${presentBlock(l)}
- <button class="tripStart" id="startTrip">Start a fishing trip</button>
+ <button class="tripStart" id="startTrip">${t("startTripBtn")}</button>
  <button class="shareLakeBtn" id="shareLakeBtn" type="button">${t("shareLake")}</button>
  <div id="lake-rules" class="tabAnchor"></div>${fullRegCard(l,l.species[0]||"Fish")}
  ${fishingConditionsCard(l)}
  <div id="lake-eating" class="tabAnchor"></div><div class="infoCard"><h3>\u{1F37D}\uFE0F ${t("eatingGuide")}</h3>${advisoryPanel(l)}</div>
  <div id="lake-species" class="tabAnchor"></div>
- <div id="lake-depth" class="tabAnchor"></div><div class="infoCard"><h3>🌊 ${t("lakeDepth")}</h3><p>${l.depthMax?t("depthKnown").replace("{max}",esc(depthFt(l.depthMax))).replace("{mean}",depthFt(l.depthMean)?esc(depthFt(l.depthMean)):"—"):t("depthUnknown")}</p><p class="helpNote">${t("depthNotForNav")}</p></div>
- <div id="lake-stocking" class="tabAnchor"></div><h3>Recent Stocking History</h3><div class="history">${history}</div>
+ <div id="lake-depth" class="tabAnchor"></div><div class="infoCard"><h3>🌊 ${t("lakeDepth")}</h3><p>${depthFt(l.depthMean)?t("depthKnown").replace("{mean}",esc(depthFt(l.depthMean))):t("depthUnknown")}</p><p class="helpNote">${t("depthNotForNav")}</p></div>
+ <div id="lake-stocking" class="tabAnchor"></div>${l.records.length?`<h3>${t("stockingHistory")}</h3>`:""}<div class="history">${history}</div>
  ${accessCard(l)}
  ${nearbyStaysCard(l)}
- <div class="infoCard"><h3>Fishing information</h3><p>Stocking records are useful planning information, but fishing seasons, limits and exceptions can change. Check Manitoba’s current regulations before fishing.</p>
+ <div class="infoCard"><h3>${t("fishingInfo")}</h3><p>${t("fishingInfoText")}</p>
  <div class="actionstack">
  <a class="secondaryAction" target="_blank" rel="noopener" href="${MB_ANGLERS_GUIDE}">${t("regsOpenGuide")}</a>
- <a class="secondaryAction" target="_blank" rel="noopener" href="${MB_LICENCE}">Buy a Manitoba angling licence</a>
+ <a class="secondaryAction" target="_blank" rel="noopener" href="${MB_LICENCE}">${t("buyLicence")}</a>
  </div></div>
- <a class="directions" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lon}">Get Directions</a>`;
+ <a class="directions" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${l.lat},${l.lon}">${t("getDirections")}</a>`;
  wireSpeciesChips();
  detailLakeKey=l.key;
  $("sheet").classList.remove("hidden");$("detailFav").onclick=()=>{toggleFav(l.key);detail(l)};
@@ -4006,9 +4061,11 @@ function fishingConditionsCard(l){
 async function wireWeather(l){
  const box=$("weatherAlertBox");if(!box)return;
  const load=async()=>{
-  box.innerHTML='<span class="weatherLoading">Checking Environment Canada alerts…</span>';
-  const alerts=await weatherAlertsForLake(l);
-  if(!alerts.length){box.innerHTML='<div class="weatherOK">✓ ${t("noAlert")}</div>';return}
+  box.innerHTML=`<span class="weatherLoading">${t("checkingAlerts")}</span>`;
+  let alerts;
+  try{ alerts=await weatherAlertsForLake(l); }
+  catch(err){ box.innerHTML=`<div class="weatherUnavailable">${t("alertsUnavailable")}</div>`; return; }
+  if(!alerts.length){box.innerHTML=`<div class="weatherOK">✓ ${t("noAlert")}</div>`;return}
   box.innerHTML=alerts.slice(0,5).map(f=>{const p=f.properties||{};return `<div class="weatherAlert"><b>⚠ ${esc(p.alert_name_en||p.alert_short_name_en||t("weatherAlert"))}</b><span>${esc(p.feature_name_en||p.province||t("lakeArea"))}</span>${p.alert_type?`<span>${esc(p.alert_type)}</span>`:""}</div>`}).join("");
  };
  await load();const b=$("refreshAlerts");if(b)b.onclick=load;
@@ -4100,6 +4157,7 @@ function attachTapHold(mapObj){
  el.addEventListener("touchcancel",cancel,{passive:true});
 }
 
+const WMS_MAX_INFLIGHT=6, WMS_RETRIES=2, WMS_RETRY_MS=900;
 function makeBaseLayer(b){
  if(!b.wms)return L.tileLayer(b.url,b.opts);
  const layer=L.tileLayer.wms(b.url,b.opts);
@@ -4353,7 +4411,8 @@ const nativeBridge=k=>window.webkit&&window.webkit.messageHandlers&&window.webki
    Language, units and text size stay plain localStorage on purpose: losing
    them costs two taps, and rebuilding them here would be complexity spent on
    nothing. */
-const DURABLE_KEYS=["osl-trips","osl-favorites","osl-recent","osl-review-asked"];
+const DURABLE_KEYS=["osl-trips","osl-favorites","osl-recent","osl-review-asked",
+ "osl-spots","osl-spots-shown","osl-saved-trails","osl-trail"];
 const SAVED_AT_KEY="osl-saved-at";
 
 function persistDurable(){
@@ -4369,11 +4428,24 @@ function persistDurable(){
 /* Adopt the Documents copy when it is the newer one, then re-init the
    in-memory structures the top of this file already built from localStorage.
    Returns true when anything changed so the caller can re-render. */
+function reloadDurableState(){
+ trips=storedList("osl-trips");
+ favoriteKeys=new Set(storedList("osl-favorites"));
+ recentLakes=storedList("osl-recent");
+ try{savedSpots=JSON.parse(localStorage.getItem("osl-spots")||"{}")||{}}catch(e){savedSpots={}}
+ try{shownSpotIds=JSON.parse(localStorage.getItem("osl-spots-shown")||"{}")||{}}catch(e){shownSpotIds={}}
+ try{savedTrails=JSON.parse(localStorage.getItem("osl-saved-trails")||"[]")||[]}catch(e){savedTrails=[]}
+}
 async function restoreDurable(){
- let file=null;
+ let file=null,fileSeen=false;
  try{
   const r=await fetch("__storage/osl-user.json",{cache:"no-store"});
-  if(r.ok)file=await r.json();
+  if(r.ok){
+   /* S8: a file that exists but will not parse must not be overwritten by
+      the write at the end of this function. */
+   fileSeen=true;
+   file=await r.json();
+  }
  }catch(e){ /* the plain web: nothing at that path, and nothing to do */ }
  const localAt=Number(localStorage.getItem(SAVED_AT_KEY)||0);
  let changed=false;
@@ -4385,15 +4457,14 @@ async function restoreDurable(){
   }
   if(changed){
    try{localStorage.setItem(SAVED_AT_KEY,String(file.savedAt))}catch(e){}
-   trips=JSON.parse(localStorage.getItem("osl-trips")||"[]");
-   favoriteKeys=new Set(JSON.parse(localStorage.getItem("osl-favorites")||"[]"));
-   recentLakes=JSON.parse(localStorage.getItem("osl-recent")||"[]");
+   reloadDurableState();
   }
  }
  // First run after this update, or a fresh install restored from an iCloud
  // device backup: make sure the Documents file exists from here on. On the
- // web this is only the stamp write.
- persistDurable();
+ // web this is only the stamp write. Skipped when a file was there but
+ // unreadable, so a damaged copy is never replaced with an empty one.
+ if(!(fileSeen&&!file))persistDurable();
  // The web fallback can at least ask Safari not to evict. Best effort;
  // browsers that do not support it ignore it.
  if(!nativeBridge("persistStore")&&navigator.storage&&navigator.storage.persist)
@@ -4407,7 +4478,8 @@ function exportMyData(){
  const payload={app:"Manitoba Stocked Lakes",version:APP_VERSION,exported:new Date().toISOString(),
   trips:JSON.parse(localStorage.getItem("osl-trips")||"[]"),
   favorites:JSON.parse(localStorage.getItem("osl-favorites")||"[]"),
-  recent:JSON.parse(localStorage.getItem("osl-recent")||"[]")};
+  recent:JSON.parse(localStorage.getItem("osl-recent")||"[]"),
+  spots:savedSpots,spotsShown:shownSpotIds,savedTrails:savedTrails};
  const json=JSON.stringify(payload,null,2);
  const filename="manitoba-stocked-lakes-backup.json";
 
@@ -4423,7 +4495,7 @@ function exportMyData(){
  const a=document.createElement("a");a.href=URL.createObjectURL(blob);
  a.download=filename;a.click();
  setTimeout(()=>URL.revokeObjectURL(a.href),4000);
- toast("Saved a backup of your trips, catches and saved lakes.");
+ toast("Saved a backup of your trips, catches, spots, trails and saved lakes.");
 }
 
 function importMyData(file){
@@ -4434,11 +4506,12 @@ function importMyData(file){
    if(Array.isArray(d.trips))localStorage.setItem("osl-trips",JSON.stringify(d.trips));
    if(Array.isArray(d.favorites))localStorage.setItem("osl-favorites",JSON.stringify(d.favorites));
    if(Array.isArray(d.recent))localStorage.setItem("osl-recent",JSON.stringify(d.recent));
+   if(d.spots&&typeof d.spots==="object"&&!Array.isArray(d.spots))localStorage.setItem("osl-spots",JSON.stringify(d.spots));
+   if(d.spotsShown&&typeof d.spotsShown==="object"&&!Array.isArray(d.spotsShown))localStorage.setItem("osl-spots-shown",JSON.stringify(d.spotsShown));
+   if(Array.isArray(d.savedTrails))localStorage.setItem("osl-saved-trails",JSON.stringify(d.savedTrails));
    persistDurable();
-   trips=JSON.parse(localStorage.getItem("osl-trips")||"[]");
+   reloadDurableState();
    migrateTrips();
-   favoriteKeys=new Set(JSON.parse(localStorage.getItem("osl-favorites")||"[]"));
-   recentLakes=JSON.parse(localStorage.getItem("osl-recent")||"[]");
    apply();toast("Restored your backup.");
   }catch(e){toast("That file is not a Stocked Lakes backup. Choose the .json file you exported.")}
  };
@@ -4469,7 +4542,7 @@ function helpMarkup(){
    <label class="importBtn">${t("importData")}<input id="importData" type="file" accept="application/json,.json" hidden></label>
   </div>
  </div>
- <div class="versionStamp">Manitoba Stocked Lakes • ${APP_VERSION}<span>© 2026 Richard J Allinson and Trevor Allinson</span><span class="rightsNote">${t("rightsNote")}</span></div>`;
+ <div class="versionStamp">Manitoba Stocked Lakes • ${APP_VERSION}<span>© 2026 Richard J Allinson and Trevor Allinson</span><span class="rightsNote">${t("rightsNote")}</span><a class="privacyLink" target="_blank" rel="noopener" href="${PRIVACY_URL}">${t("privacyPolicy")}</a></div>`;
 }
 
 const TEXT_SIZES=["standard","large","larger"];
@@ -4536,7 +4609,6 @@ function settingsMarkup(){
   <h3>${t("stockingData")}</h3>
   <p class="setNote">${t("stockingDataNote")}</p>
   <p class="setNote">${stockingBuilt?`${t("asOf")} ${esc(stockingBuilt)}.`:t("liveData")}</p>
-  <button id="refreshStocking" class="ghostbtn wide" type="button">${t("checkStockings")}</button>
  </section>
 
  <section class="setBlock">
@@ -4552,7 +4624,7 @@ function settingsMarkup(){
   <button id="openHelpFromSettings" class="ghostbtn wide" type="button">${t("helpTitle")}</button>
  </section>
 
- <div class="versionStamp">Manitoba Stocked Lakes • ${APP_VERSION}<span>© 2026 Richard J Allinson and Trevor Allinson</span><span class="rightsNote">${t("rightsNote")}</span></div>`;
+ <div class="versionStamp">Manitoba Stocked Lakes • ${APP_VERSION}<span>© 2026 Richard J Allinson and Trevor Allinson</span><span class="rightsNote">${t("rightsNote")}</span><a class="privacyLink" target="_blank" rel="noopener" href="${PRIVACY_URL}">${t("privacyPolicy")}</a></div>`;
 }
 
 function openSettings(){
@@ -4572,7 +4644,7 @@ function openSettings(){
   if(tripTabFor!==null&&!$("tripSheet").classList.contains("hidden"))openTrip(tripTabFor);
  });
  const sl=$("setLocate");if(sl)sl.onclick=()=>{$("settingsSheet").classList.add("hidden");locate(apply)};
- const rs=$("refreshStocking");if(rs)rs.onclick=refreshStockingFromAPI;
+
  const ex=$("exportData");if(ex)ex.onclick=exportMyData;
  const im=$("importData");if(im)im.onchange=e=>{if(e.target.files[0])importMyData(e.target.files[0])};
  const oh=$("openHelpFromSettings");if(oh)oh.onclick=()=>{$("settingsSheet").classList.add("hidden");openHelp()};

@@ -953,6 +953,8 @@ body.filtering .sectiontitle{margin-top:14px}
    clarification, not a claim — the government, OSM and GeoNames data the app
    bundles is not the author's to licence, and the stamp should not imply it is. */
 .versionStamp span{display:block;margin-top:3px}
+.versionStamp .privacyLink{display:block;margin-top:8px;font-weight:800;color:var(--green);text-decoration:underline}
+.weatherUnavailable{background:#f6f3ea;border:1px solid #ddd3b8;color:var(--muted);border-radius:10px;padding:10px;font-size:11px;font-weight:800}
 .versionStamp .rightsNote{font-size:9.5px;line-height:1.45;opacity:.85;
  max-width:34em;margin-left:auto;margin-right:auto}
 

@@ -1,10 +1,10 @@
-/* Ontario Stocked Lakes — service worker
+/* Manitoba Stocked Lakes — service worker
    Shell is precached. Large datasets are cached on first use so the initial
    load isn't blocked on ~12 MB. Live government API calls always go to the
    network. MANITOBA: the Ontario regulations and advisory files are no longer
    shipped -- Manitoba publishes neither as data, so the app links out. */
 
-const VERSION = "mtb-v1o";
+const VERSION = "mtb-v1p";
 const SHELL = `osl-shell-${VERSION}`;
 /* Deliberately NOT versioned. The data cache used to be osl-data-${VERSION},
    and activate deletes every cache that is not current — so every app update
@@ -85,7 +85,7 @@ self.addEventListener("activate", e => {
   );
 });
 
-// OSM raster tiles (Map, Depth's base) and NRCan Toporama WMS images
+// OSM raster tiles (Map) and NRCan Toporama WMS images
 // (Topo). Matched by host + path shape rather than an exact file list,
 // since Toporama's query string carries the bbox and changes every pan.
 function isTileRequest(url) {
