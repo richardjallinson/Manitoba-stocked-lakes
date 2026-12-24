@@ -1505,3 +1505,12 @@ body.spotCreating .leaflet-container{cursor:crosshair}
    space instead, and only break inside a word as a last resort. */
 .reportCond b{font-size:13px;line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:break-word;hyphens:none}
 .reportCond .moonName{font-size:11px;display:block}
+
+/* ---- Status-bar strip (mtb-v1r) ------------------------------------------
+   The page draws under the iPhone's clock and battery (viewport-fit=cover),
+   and the header scrolls away, so list text ran straight through them. A
+   fixed strip the height of the safe area keeps that band clear. Zero height
+   wherever there is no inset, so nothing changes in a desktop browser. */
+body::before{content:"";position:fixed;top:0;left:0;right:0;height:env(safe-area-inset-top,0px);
+ background:#13263CEB;-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+ z-index:8000;pointer-events:none}

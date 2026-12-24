@@ -735,7 +735,7 @@ function translateStaticUI(){
  const ox=$("onboardText");if(ox)ox.textContent=t("onboardText");
 }
 
-const APP_VERSION="mtb-v1p";
+const APP_VERSION="mtb-v1r";
 const FMZ_API="https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open07/MapServer/14/query";
 const MB_ANGLERS_GUIDE="https://www.gov.mb.ca/nrnd/fish-wildlife/pubs/fish_wildlife/fish/angling-guide.pdf";
 const MB_FISHING_HOME="https://www.gov.mb.ca/nrnd/fish-wildlife/fish/angling/index.html";
@@ -747,7 +747,24 @@ const CAUGHT_API="https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO
 const BATHY_URL="https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open01/MapServer";
 const BATHY_LAYER=30;
 let rows=[],lakes=[],shown=[],fmzFeatures=[],fmzLoaded=false,speciesLoaded=false,userLoc=null,currentView="explore";
-function storedList(k){try{const v=JSON.parse(localStorage.getItem(k)||"[]");return Array.isArray(v)?v:[]}catch(e){return []}}
+/* Reading saved data must never be able to stop this file. Returns the
+   fallback when a value is missing or damaged, and parks the unreadable text
+   under "<key>-damaged" (first time only) so nothing is thrown away by the
+   next save. (From Ontario v7q.) */
+function storedJSON(key,fallback){
+ let raw=null;
+ try{raw=localStorage.getItem(key)}catch(e){return fallback}
+ if(raw==null||raw==="")return fallback;
+ try{
+  const v=JSON.parse(raw);
+  if(v==null||typeof v!=="object"||Array.isArray(v)!==Array.isArray(fallback))throw new Error("shape");
+  return v;
+ }catch(e){
+  try{if(localStorage.getItem(key+"-damaged")==null)localStorage.setItem(key+"-damaged",raw)}catch(_){}
+  return fallback;
+ }
+}
+function storedList(k){return storedJSON(k,[])}
 let trips=storedList("osl-trips"),recentLakes=storedList("osl-recent");
 let advisoryLocations=[],advisoriesLoaded=false,favoriteKeys=new Set(storedList("osl-favorites"));
 const $=id=>document.getElementById(id);
@@ -907,7 +924,7 @@ let shownTrailIds=[];
 try{shownTrailIds=JSON.parse(localStorage.getItem("osl-trails-shown")||"[]")||[]}catch(e){shownTrailIds=[]}
 const savedTrailLines={main:{},detail:{}};
 function persistSavedTrails(){try{localStorage.setItem("osl-saved-trails",JSON.stringify(savedTrails))}catch(e){}persistDurable()}
-function persistShown(){try{localStorage.setItem("osl-trails-shown",JSON.stringify(shownTrailIds))}catch(e){}}
+function persistShown(){try{localStorage.setItem("osl-trails-shown",JSON.stringify(shownTrailIds))}catch(e){}durableSoon()}
 function drawSavedTrails(which,mapObj){
  if(!mapObj)return;
  Object.keys(savedTrailLines[which]).forEach(id=>{
@@ -2038,7 +2055,7 @@ async function loadBundledStocking(){
    Five seconds, per Richard. Long for a splash by most standards, but this
    one carries a warning worth reading, and the data genuinely is still
    arriving behind it. */
-const SPLASH_MIN_MS=5000;
+const SPLASH_MIN_MS=2000;
 const splashShownAt=Date.now();
 /* A version stamp in the corner of the splash. It exists because "the old
    picture is still showing" and "it is still slow" are the same bug seen
@@ -3934,7 +3951,10 @@ function noteLakeSheetOpened(){
   if(localStorage.getItem("osl-review-asked")==="1")return;
   const n=(parseInt(localStorage.getItem("osl-review-sheets"),10)||0)+1;
   localStorage.setItem("osl-review-sheets",String(n));
-  const today=new Date().toISOString().slice(0,10);
+  /* The phone's own calendar day. toISOString() is UTC, which rolls over in
+     the early evening in Manitoba and counted one evening as two days. */
+  const now=new Date(),p2=n=>String(n).padStart(2,"0");
+  const today=now.getFullYear()+"-"+p2(now.getMonth()+1)+"-"+p2(now.getDate());
   let days=[];
   try{days=JSON.parse(localStorage.getItem("osl-review-days")||"[]")}catch(e){days=[]}
   if(!Array.isArray(days))days=[];
@@ -4175,18 +4195,32 @@ function makeBaseLayer(b){
   if(co||co==="")img.crossOrigin=co===true?"":co;
   img.alt=""; img.setAttribute("role","presentation");
   const url=this.getTileUrl(coords);
-  let tries=0, settled=false;
+  let tries=0, settled=false, active=false, dead=false;
   const settle=err=>{if(settled)return;settled=true;done(err,img)};
-  const ask=()=>{inflight++;img.src=url};
-  img.onload=()=>{inflight--;pump();settle(null)};
-  img.onerror=()=>{
-   inflight--;
+  /* (from Ontario v7q) the counter is only ever touched through ask/release, and release
+     is a no-op unless THIS tile really holds a slot. Before, every load
+     event subtracted one -- and Leaflet fires an extra one whenever it
+     discards a tile (it swaps the image for a blank). Each pan or zoom
+     pushed the counter below zero and the six-at-a-time cap stopped holding. */
+  const release=()=>{if(active){active=false;inflight--}};
+  const ask=()=>{if(dead)return;active=true;inflight++;img.src=url};
+  /* Listeners, not img.onload/onerror: when Leaflet abandons tiles on a zoom
+     it overwrites those two properties, which would strand a slot forever. */
+  img.addEventListener("load",()=>{
+   /* A blank image means Leaflet threw this tile away. Free its slot if it
+      had one, never request it again, and do not report it as loaded. */
+   if(img.getAttribute("src")===L.Util.emptyImageUrl){dead=true;release();pump();return}
+   release();pump();settle(null);
+  });
+  img.addEventListener("error",()=>{
+   if(dead)return;
+   release();
    /* Back off further each time: a server shedding load needs a moment, and
       hammering it is what caused the drop in the first place. */
    if(tries++<WMS_RETRIES)setTimeout(()=>{queue.push(ask);pump()},WMS_RETRY_MS*tries);
    else settle(new Error("tile"));
    pump();
-  };
+  });
   queue.push(ask); pump();
   return img;
  };
@@ -4412,10 +4446,28 @@ const nativeBridge=k=>window.webkit&&window.webkit.messageHandlers&&window.webki
    them costs two taps, and rebuilding them here would be complexity spent on
    nothing. */
 const DURABLE_KEYS=["osl-trips","osl-favorites","osl-recent","osl-review-asked",
- "osl-spots","osl-spots-shown","osl-saved-trails","osl-trail"];
+ "osl-spots","osl-spots-shown","osl-saved-trails","osl-trails-shown","osl-trail"];
 const SAVED_AT_KEY="osl-saved-at";
+/* Keys whose value must parse as JSON. osl-review-asked is a plain flag. */
+const DURABLE_JSON_KEYS=DURABLE_KEYS.filter(k=>k!=="osl-review-asked");
+function storedReadable(k){
+ const raw=localStorage.getItem(k);
+ if(raw==null)return true;
+ try{const v=JSON.parse(raw);return v!=null&&typeof v==="object"}catch(e){return false}
+}
+/* One write a moment later, wrapped so a failure here can never break the
+   save that called it. */
+let durableTimer=0;
+function durableSoon(){
+ try{clearTimeout(durableTimer);durableTimer=setTimeout(()=>{try{persistDurable()}catch(e){}},150)}catch(e){}
+}
+/* Nothing is written to the Documents file until startup has read it. A save
+   in the first instant after launch used to be able to stamp an emptied web
+   store as "newest", and the good file was then ignored. (From Ontario v7q.) */
+var durableReady=false;   /* var on purpose: readable (as undefined) even if a save runs before this line */
 
 function persistDurable(){
+ if(!durableReady)return;
  const stamp=Date.now();
  try{localStorage.setItem(SAVED_AT_KEY,String(stamp))}catch(e){}
  const br=nativeBridge("persistStore");
@@ -4432,9 +4484,9 @@ function reloadDurableState(){
  trips=storedList("osl-trips");
  favoriteKeys=new Set(storedList("osl-favorites"));
  recentLakes=storedList("osl-recent");
- try{savedSpots=JSON.parse(localStorage.getItem("osl-spots")||"{}")||{}}catch(e){savedSpots={}}
- try{shownSpotIds=JSON.parse(localStorage.getItem("osl-spots-shown")||"{}")||{}}catch(e){shownSpotIds={}}
- try{savedTrails=JSON.parse(localStorage.getItem("osl-saved-trails")||"[]")||[]}catch(e){savedTrails=[]}
+ savedSpots=storedJSON("osl-spots",{});shownSpotIds=storedJSON("osl-spots-shown",{});
+ savedTrails=storedJSON("osl-saved-trails",[]);shownTrailIds=storedJSON("osl-trails-shown",[]);
+ try{redrawSavedTrails();redrawSpots()}catch(e){}
 }
 async function restoreDurable(){
  let file=null,fileSeen=false;
@@ -4449,14 +4501,21 @@ async function restoreDurable(){
  }catch(e){ /* the plain web: nothing at that path, and nothing to do */ }
  const localAt=Number(localStorage.getItem(SAVED_AT_KEY)||0);
  let changed=false;
- if(file&&file.data&&Number(file.savedAt||0)>localAt){
+ /* The Documents copy wins when it is newer -- and, key by key, when the web
+    copy of that key can no longer be read at all. (From Ontario v7q.) */
+ const fileNewer=!!(file&&file.data&&Number(file.savedAt||0)>localAt);
+ if(file&&file.data){
   for(const k of DURABLE_KEYS){
-   if(typeof file.data[k]==="string"&&file.data[k]!==localStorage.getItem(k)){
+   if(!fileNewer&&!(DURABLE_JSON_KEYS.indexOf(k)>=0&&!storedReadable(k)))continue;
+   if(typeof file.data[k]!=="string")continue;
+   /* The file is only trusted for JSON keys if it parses. */
+   if(DURABLE_JSON_KEYS.indexOf(k)>=0){try{JSON.parse(file.data[k])}catch(e){continue}}
+   if(file.data[k]!==localStorage.getItem(k)){
     try{localStorage.setItem(k,file.data[k]);changed=true}catch(e){}
    }
   }
   if(changed){
-   try{localStorage.setItem(SAVED_AT_KEY,String(file.savedAt))}catch(e){}
+   if(fileNewer){try{localStorage.setItem(SAVED_AT_KEY,String(file.savedAt))}catch(e){}}
    reloadDurableState();
   }
  }
@@ -4464,6 +4523,7 @@ async function restoreDurable(){
  // device backup: make sure the Documents file exists from here on. On the
  // web this is only the stamp write. Skipped when a file was there but
  // unreadable, so a damaged copy is never replaced with an empty one.
+ durableReady=true;
  if(!(fileSeen&&!file))persistDurable();
  // The web fallback can at least ask Safari not to evict. Best effort;
  // browsers that do not support it ignore it.
@@ -4476,10 +4536,10 @@ window.__nativeBackupFailed=()=>toast("The backup could not be saved. Try again,
 
 function exportMyData(){
  const payload={app:"Manitoba Stocked Lakes",version:APP_VERSION,exported:new Date().toISOString(),
-  trips:JSON.parse(localStorage.getItem("osl-trips")||"[]"),
-  favorites:JSON.parse(localStorage.getItem("osl-favorites")||"[]"),
-  recent:JSON.parse(localStorage.getItem("osl-recent")||"[]"),
-  spots:savedSpots,spotsShown:shownSpotIds,savedTrails:savedTrails};
+  trips:storedJSON("osl-trips",[]),
+  favorites:storedJSON("osl-favorites",[]),
+  recent:storedJSON("osl-recent",[]),
+  spots:savedSpots,spotsShown:shownSpotIds,savedTrails:savedTrails,trailsShown:shownTrailIds};
  const json=JSON.stringify(payload,null,2);
  const filename="manitoba-stocked-lakes-backup.json";
 
@@ -4508,7 +4568,9 @@ function importMyData(file){
    if(Array.isArray(d.recent))localStorage.setItem("osl-recent",JSON.stringify(d.recent));
    if(d.spots&&typeof d.spots==="object"&&!Array.isArray(d.spots))localStorage.setItem("osl-spots",JSON.stringify(d.spots));
    if(d.spotsShown&&typeof d.spotsShown==="object"&&!Array.isArray(d.spotsShown))localStorage.setItem("osl-spots-shown",JSON.stringify(d.spotsShown));
-   if(Array.isArray(d.savedTrails))localStorage.setItem("osl-saved-trails",JSON.stringify(d.savedTrails));
+   const tr=Array.isArray(d.savedTrails)?d.savedTrails:d.trails;   /* "trails" is Ontario's name for it */
+   if(Array.isArray(tr))localStorage.setItem("osl-saved-trails",JSON.stringify(tr));
+   if(Array.isArray(d.trailsShown))localStorage.setItem("osl-trails-shown",JSON.stringify(d.trailsShown));
    persistDurable();
    reloadDurableState();
    migrateTrips();
