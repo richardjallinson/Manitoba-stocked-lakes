@@ -53,8 +53,7 @@ const SHELL_FILES = [
 
 // Big local datasets: cached the first time they're requested, not on install.
 const DATA_FILES = ["manitoba-waterbodies.json", "manitoba-nearby.json",
-                    "manitoba-places.json", "manitoba-stocking.json", "manitoba-access.json",
-                    "manitoba-parks.json",
+                    "manitoba-places.json", "manitoba-stocking.json", "manitoba-access.json",\n                    "manitoba-parks.json",
                     "species-art/manifest.json"];
 
 // Species plates are small and cached on first sight, the same as the datasets.
