@@ -4,7 +4,7 @@
    network. MANITOBA: the Ontario regulations and advisory files are no longer
    shipped -- Manitoba publishes neither as data, so the app links out. */
 
-const VERSION = "mtb-v1s";
+const VERSION = "mtb-v1t";
 const SHELL = `osl-shell-${VERSION}`;
 /* Deliberately NOT versioned. The data cache used to be osl-data-${VERSION},
    and activate deletes every cache that is not current — so every app update
@@ -53,7 +53,8 @@ const SHELL_FILES = [
 
 // Big local datasets: cached the first time they're requested, not on install.
 const DATA_FILES = ["manitoba-waterbodies.json", "manitoba-nearby.json",
-                    "manitoba-places.json", "manitoba-stocking.json", "manitoba-access.json",\n                    "manitoba-parks.json",
+                    "manitoba-places.json", "manitoba-stocking.json", "manitoba-access.json",
+                    "manitoba-parks.json",
                     "species-art/manifest.json"];
 
 // Species plates are small and cached on first sight, the same as the datasets.
