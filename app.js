@@ -859,7 +859,7 @@ function translateStaticUI(){
  const ox=$("onboardText");if(ox)ox.textContent=t("onboardText");
 }
 
-const APP_VERSION="mtb-v1t";
+const APP_VERSION="mtb-v1u";
 const MB_ANGLERS_GUIDE="https://www.gov.mb.ca/nrnd/fish-wildlife/pubs/fish_wildlife/fish/angling-guide.pdf";
 const MB_FISHING_HOME="https://www.gov.mb.ca/nrnd/fish-wildlife/fish/angling/index.html";
 const MB_CONTAM_FISH="https://www.manitoba.ca/sd/water/lakes-beaches-rivers/contam-fish/index.html";
@@ -5596,11 +5596,24 @@ async function restoreDurable(){
    file=await r.json();
   }
  }catch(e){ /* the plain web: nothing at that path, and nothing to do */ }
+ /* The app keeps the file from before the last save as osl-user.bak.json.
+    Nothing used to read it. It is used when the main file is missing, will
+    not parse, or holds nothing at all while the copy does. */
+ let recovered=false;
+ const holds=f=>!!(f&&f.data&&typeof f.data==="object"&&Object.keys(f.data).some(k=>typeof f.data[k]==="string"));
+ if(nativeBridge("persistStore")&&!holds(file)){
+  try{
+   const r=await fetch("__storage/osl-user.bak.json",{cache:"no-store"});
+   if(r.ok){const b=await r.json();if(holds(b)){file=b;recovered=true}}
+  }catch(e){}
+ }
  const localAt=Number(localStorage.getItem(SAVED_AT_KEY)||0);
  let changed=false;
  /* The Documents copy wins when it is newer -- and, key by key, when the web
     copy of that key can no longer be read at all. (From Ontario v7q.) */
- const fileNewer=!!(file&&file.data&&Number(file.savedAt||0)>localAt);
+ /* A recovered copy is older than the stamp of the save that went wrong, so
+    it also wins when the phone holds nothing of its own. */
+ const fileNewer=!!(file&&file.data&&(Number(file.savedAt||0)>localAt||(recovered&&DURABLE_JSON_KEYS.every(k=>storedRaw(k)==null))));
  if(file&&file.data){
   for(const k of DURABLE_KEYS){
    if(!fileNewer&&!(DURABLE_JSON_KEYS.indexOf(k)>=0&&!storedReadable(k)))continue;
