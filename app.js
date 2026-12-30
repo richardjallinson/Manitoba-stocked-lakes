@@ -860,15 +860,11 @@ function translateStaticUI(){
 }
 
 const APP_VERSION="mtb-v1t";
-const FMZ_API="https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open07/MapServer/14/query";
 const MB_ANGLERS_GUIDE="https://www.gov.mb.ca/nrnd/fish-wildlife/pubs/fish_wildlife/fish/angling-guide.pdf";
 const MB_FISHING_HOME="https://www.gov.mb.ca/nrnd/fish-wildlife/fish/angling/index.html";
 const MB_CONTAM_FISH="https://www.manitoba.ca/sd/water/lakes-beaches-rivers/contam-fish/index.html";
 const MB_LICENCE="https://www.manitobaelicensing.ca/";
 const PRIVACY_URL="https://manitoba-stocked-lakes.vercel.app/privacy.html";
-const SURVEY_API="https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open10/MapServer/18/query";
-const CAUGHT_API="https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open10/MapServer/16/query";
-const BATHY_URL="https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open01/MapServer";
 const BATHY_LAYER=30;
 let rows=[],lakes=[],shown=[],fmzFeatures=[],fmzLoaded=false,speciesLoaded=false,userLoc=null,currentView="explore";
 /* Reading saved data must never be able to stop this file. Returns the
@@ -2054,29 +2050,6 @@ async function loadFMZ(show=true){
  // correct". That was wrong and it is what let Ontario limits through --
  // Manitoba ZONE 14/15 collided with Ontario FMZ 14/15. The pill is gone.
  return;
- if(fmzLoaded){if(show)renderFMZ();return}
- $("fmzStatus").textContent=t("loadingZones");
- try{
-  const p=new URLSearchParams({
-   where:"1=1",outFields:"FISHERIES_MANAGEMENT_ZONE_ID,LOCATION_DESCR",
-   returnGeometry:"true",outSR:"4326",f:"geojson",resultRecordCount:"2000",
-   // Zone outlines follow every bay and island of the Great Lakes. At full
-   // detail this is tens of megabytes and simply never arrived, which is why
-   // no lake was showing a zone. ~200 m is far finer than needed to decide
-   // which zone a lake sits in.
-   maxAllowableOffset:"0.002",geometryPrecision:"4"
-  });
-  const j=await fetch(FMZ_API+"?"+p).then(r=>r.json());
-  if(j.error)throw Error(j.error.message);
-  fmzFeatures=j.features||[];fmzLoaded=true;assignFMZ();apply();
-  $("fmzStatus").textContent="";
-  if(show)renderFMZ();
- }catch(e){
-  $("fmzStatus").textContent=t("zonesRetry");
-  $("showFMZ").checked=false;
-  if(!loadFMZ._retried){loadFMZ._retried=true;setTimeout(()=>loadFMZ(show),4000)}
-  else $("fmzStatus").textContent=t("zonesUnavailable");
- }
 }
 function renderFMZ(){
  fmzLayer.clearLayers();
@@ -2105,26 +2078,6 @@ async function loadObservedSpecies(){
  // already has offline — the exact trap that got the live access layer
  // pulled in v3o.
  return;
- try{
-  const [surveys,caught]=await Promise.all([
-   queryAll(SURVEY_API,"SURVEY_SUMMARY_RECORD_ID,WATERBODY_IDENT,WATERBODY_NAME"),
-   queryAll(CAUGHT_API,"SURVEY_SUMMARY_RECORD_ID,SPECIES_CAUGHT,NUMBER_FISH_CAUGHT")
-  ]);
-  const surveyByRecord=new Map(surveys.map(s=>[String(s.SURVEY_SUMMARY_RECORD_ID),s]));
-  const byWaterbody=new Map();
-  caught.forEach(c=>{
-   const s=surveyByRecord.get(String(c.SURVEY_SUMMARY_RECORD_ID)); if(!s||!s.WATERBODY_IDENT||!c.SPECIES_CAUGHT)return;
-   const id=String(s.WATERBODY_IDENT).trim();
-   if(!byWaterbody.has(id))byWaterbody.set(id,new Map());
-   const m=byWaterbody.get(id),sp=String(c.SPECIES_CAUGHT).trim();
-   m.set(sp,(m.get(sp)||0)+(Number(c.NUMBER_FISH_CAUGHT)||0));
-  });
-  lakes.forEach(l=>{
-   const m=byWaterbody.get(String(l.waterbodyId||"").trim());
-   l.observedSpecies=m?[...m.entries()].sort((a,b)=>a[0].localeCompare(b[0])).map(([species,caught])=>({species,caught})):[];
-  });
-  speciesLoaded=true;apply();
- }catch(e){console.warn("Fish ON-Line species observations unavailable",e)}
 }
 function normName(s){return String(s||"").toLowerCase().replace(/\([^)]*\)/g," ").replace(/\b(lake|lac|river|rivière|reservoir|réservoir)\b/g," ").replace(/[^a-z0-9]+/g," ").trim().replace(/\s+/g," ")}
 /* Fish consumption advisories: 11 MB, and the single most expensive thing the
@@ -3015,7 +2968,6 @@ function nearbyStaysCard(l){
    normal case still costs no network at all. Failure is silent: offline is the
    expected state for this app, not an error.
 --------------------------------------------------------------------------- */
-const ARA_API="https://ws.lioservices.lrc.gov.on.ca/arcgis2/rest/services/LIO_OPEN_DATA/LIO_Open07/MapServer/2/query";
 const liveTried=new Set();
 let liveBusy=false;
 
@@ -3328,37 +3280,7 @@ async function searchProvince(q){
  // MANITOBA: disabled. ARA_API is Ontario's Aquatic Resource Area. This
  // tops up a thin search with live results, which on a Manitoba search
  // means injecting lakes from the wrong province.
- return;
- const term=q.trim();
- if(term.length<3||liveBusy||liveTried.has(term.toLowerCase()))return false;
- liveBusy=true;liveTried.add(term.toLowerCase());
- const status=$("count");
- const previous=status?status.textContent:"";
- if(status)status.textContent=t("searchingAllLakes");
- try{
-  const p=new URLSearchParams({
-   where:`WATERBODY_TYPE = 'Lake or Pond' AND UPPER(OFFICIAL_WATERBODY_NAME) LIKE UPPER('%${escSql(term)}%')`,
-   outFields:"OFFICIAL_WATERBODY_NAME,WATERBODY_LID,FISH_SPECIES_SUMMARY,SURFACE_AREA,MAXIMUM_DEPTH,MEAN_DEPTH,SECCHI_DEPTH,THERMAL_REGIME,FISHERIES_MANAGEMENT_ZONE_ID",
-   returnGeometry:"true",
-   // The shoreline detail is irrelevant — we only need somewhere to put a
-   // marker — and generalising keeps this a small request on a slow connection.
-   maxAllowableOffset:"0.02",
-   geometryPrecision:"4",
-   outSR:"4326",
-   f:"json",
-   resultRecordCount:"60"
-  });
-  const j=await fetch(ARA_API+"?"+p).then(r=>r.json());
-  if(j.error)throw Error(j.error.message);
-  const added=mergeLiveResults(j.features||[]);
-
-  if(added){buildFilters(true);apply();}
-  else if(status)status.textContent=previous;
-  return added>0;
- }catch(e){
-  if(status)status.textContent=previous;
-  return false;
- }finally{liveBusy=false}
+ return false;
 }
 
 function mergeLiveResults(features){
@@ -3438,33 +3360,6 @@ async function araNearby(lat,lon,km,species){
  // MANITOBA: disabled, same reason as searchProvince. Returns 0 because
  // the caller adds this to a count of newly found lakes.
  return 0;
- const tag=`${species||"*"}|${km}|${lat.toFixed(2)},${lon.toFixed(2)}`;
- if(araAreaTried.has(tag))return 0;
- araAreaTried.add(tag);
-
- // A degree of latitude is ~111.32 km everywhere; longitude shrinks with the
- // cosine of latitude, which matters a lot this far north.
- const dLat=km/111.32, dLon=km/(111.32*Math.cos(lat*Math.PI/180));
- const env={xmin:lon-dLon,ymin:lat-dLat,xmax:lon+dLon,ymax:lat+dLat,
-            spatialReference:{wkid:4326}};
-
- let where="WATERBODY_TYPE = 'Lake or Pond' AND FISH_SPECIES_SUMMARY IS NOT NULL";
- if(species)where+=` AND UPPER(FISH_SPECIES_SUMMARY) LIKE UPPER('%${escSql(species)}%')`;
-
- const p=new URLSearchParams({
-  where,
-  geometry:JSON.stringify(env),
-  geometryType:"esriGeometryEnvelope",
-  spatialRel:"esriSpatialRelIntersects",
-  inSR:"4326",outSR:"4326",
-  outFields:"OFFICIAL_WATERBODY_NAME,WATERBODY_LID,FISH_SPECIES_SUMMARY,SURFACE_AREA,MAXIMUM_DEPTH,MEAN_DEPTH,SECCHI_DEPTH,THERMAL_REGIME,FISHERIES_MANAGEMENT_ZONE_ID",
-  returnGeometry:"true",maxAllowableOffset:"0.02",geometryPrecision:"4",
-  f:"json",resultRecordCount:"400"
- });
- const j=await fetch(ARA_API+"?"+p).then(r=>r.json());
- if(j.error)throw Error(j.error.message);
- const n=mergeLiveResults(j.features||[]);
- return n;
 }
 
 
@@ -4421,7 +4316,7 @@ function openTrip(id){
  const tab=tripTab;
 
  const head=`<h2>🎣 ${esc(trip.lakeName)}</h2>
- <div class="tripmeta">${new Date(trip.started).toLocaleString(appLang==="fr"?"fr-CA":"en-CA")}${trip.fmz?` • ${t("fmz")} ${trip.fmz}`:""} • ${active?t("activeTrip"):t("completedTrip")}</div>
+ <div class="tripmeta">${new Date(trip.started).toLocaleString(appLang==="fr"?"fr-CA":"en-CA")} • ${active?t("activeTrip"):t("completedTrip")}</div>
  ${l?`<div class="lakeSnapshot"><b>${t("lakeSnapshot")}</b>
    ${l.stocked&&(l.species||[]).length
      ?`<span>${t("stockedWith")}: ${esc(l.species.join(", "))}</span>
@@ -4626,7 +4521,7 @@ function renderTrips(){
    <div class="species">${tr.ended?t("completedTrip"):t("activeTrip")}</div></div>
    <span class="pill">${tr.catches.length} ${tr.catches.length===1?t("catchOne"):t("catchMany")}</span></div>
    <div class="meta"><span>🎣 ${new Date(tr.started).toLocaleDateString(appLang==="fr"?"fr-CA":"en-CA")}</span>
-   ${tr.fmz?`<span>🗺️ ${t("fmz")} ${tr.fmz}</span>`:""}
+   
    ${total&&!tr.ended?`<span>✅ ${done}/${total}</span>`:""}</div>
    ${confirmTripId===tr.id
     ?`<div class="confirmRow"><span class="confirmAsk">${t("deleteTripAsk")}</span>
