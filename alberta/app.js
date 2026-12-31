@@ -93,8 +93,8 @@ const I18N={
   capSettings:"Settings",
   capHelp:"Help",
   accUnnamed:"not named on the map",
-  nearestAccess:"Boat launches nearby",
-  accPoint:"Boat launch",
+  nearestAccess:"Parks with a boat launch nearby",
+  accPoint:"Boat launch",accHand:"Hand launch, for canoes and small boats",
   accParking:"parking",
   accAccessible:"accessible",
   accFee:"user fee",
@@ -102,7 +102,7 @@ const I18N={
   accVerified:"last verified {year}",
   accessNoneNearby:"No access point within {km} km appears in Alberta's index. That means no record for this area, not that there is nowhere to launch.",
   accessNotBuilt:"Access-point data has not been built into this copy of the app yet.",
-  accessNote:"Locations © OpenStreetMap contributors (ODbL). Mapped by volunteers and far from complete: a lake with none listed may still have a launch. Check locally before towing a boat.",
+  accessNote:"From Alberta’s camper’s guide (2016) and Alberta Parks. Distance is to the park, not the ramp, and the launch may be on another lake. Only park launches are listed, so a lake with none shown may still have one. Check with the park before you tow a boat.",
   offlineNote:"Don’t completely close the app if you are expecting low or no cell reception — it keeps everything you need for the lake ready to go.",
   splashWarning:"Alberta Stocked Lakes. Loading lakes…",
   loadingSub:"Fetching Alberta's stocking records and lake index. Search will be ready in a moment.",
@@ -500,8 +500,8 @@ const I18N={
   capSettings:"Réglages",
   capHelp:"Aide",
   accUnnamed:"sans nom sur la carte",
-  nearestAccess:"Mises à l’eau à proximité",
-  accPoint:"Mise à l’eau",
+  nearestAccess:"Parcs avec mise à l’eau à proximité",
+  accPoint:"Mise à l’eau",accHand:"Mise à l’eau à la main, pour canots et petites embarcations",
   accParking:"stationnement",
   accAccessible:"accessible",
   accFee:"frais d’utilisation",
@@ -509,7 +509,7 @@ const I18N={
   accVerified:"vérifié en {year}",
   accessNoneNearby:"Aucun point d’accès à moins de {km} km ne figure dans l’index de l’Alberta. Cela signifie qu’il n’y a aucune donnée pour ce secteur, non qu’il n’y a nulle part où mettre à l’eau.",
   accessNotBuilt:"Les données des points d’accès ne sont pas encore intégrées à cette version de l’application.",
-  accessNote:"Emplacements © les contributeurs d’OpenStreetMap (ODbL). Cartographiés par des bénévoles et loin d’être complets : un lac sans mise à l’eau indiquée peut tout de même en avoir une. Vérifiez sur place avant de remorquer un bateau.",
+  accessNote:"D’après le guide du campeur de l’Alberta (2016) et Alberta Parks. La distance est celle du parc, non de la rampe, et la mise à l’eau peut se trouver sur un autre lac. Seules celles des parcs sont indiquées : un lac sans mention peut tout de même en avoir une. Vérifiez auprès du parc avant de remorquer un bateau.",
   offlineNote:"Ne fermez pas complètement l’application si vous vous attendez à une réception faible ou nulle — elle garde tout ce qu’il vous faut pour le lac à portée de main.",
   splashWarning:"Alberta Stocked Lakes. Chargement des lacs…",
   loadingSub:"Récupération des données d’ensemencement et de l’index des lacs de l’Alberta. La recherche sera prête dans un instant.",
@@ -867,7 +867,7 @@ function translateStaticUI(){
    "ALBERTA" because the province name was swapped throughout. Saved-data names
    start "absl-" so the test sites can share one web address without reading
    each other's trips. */
-const APP_VERSION="ab-v1a";
+const APP_VERSION="ab-v1c";
 /* The guide's own website keeps its address from year to year; the PDF does not. */
 const AB_FISHING_HOME="https://mywildalberta.ca/";
 const AB_ANGLERS_GUIDE="https://albertaregulations.ca/fishingregs/index.html";
@@ -878,7 +878,7 @@ const AB_CONSUMPTION="https://mywildalberta.ca/fishing/advisories-corrections-cl
 const AB_STOCKING="https://open.alberta.ca/publications/fish-stocking-list";
 /* On the website the policy is the page next door; inside an iPhone app it has
    to be the public copy. */
-const PRIVACY_URL=location.protocol.indexOf("http")===0?"privacy.html":"https://richardjallinson.github.io/alberta-stocked-lakes/privacy.html";
+const PRIVACY_URL=location.protocol.indexOf("http")===0?"privacy.html":"https://richardjallinson.github.io/Alberta-Stocked-Lakes/privacy.html";
 const BATHY_LAYER=30;
 let rows=[],lakes=[],shown=[],fmzFeatures=[],fmzLoaded=false,speciesLoaded=false,userLoc=null,currentView="explore";
 /* Reading saved data must never be able to stop this file. Returns the
@@ -2554,7 +2554,7 @@ function renderFavParks(){
 /* A few entries are not "X Provincial Park" (an interprovincial park, a
    recreation site): those carry their full name. */
 function parkFullName(p){
- if(p.full&&appLang==="fr")return p.full.replace(/^(.*) Provincial Recreation Area$/,"Aire de récréation provinciale $1").replace(/^(.*) National Park$/,"Parc national $1");
+ if(p.full&&appLang==="fr")return p.full.replace(/^(.*) Provincial Recreation Area$/,"Aire de récréation provinciale $1").replace(/^(.*) National Park$/,"Parc national $1").replace(/^(.*) Provincial Park$/,"Parc provincial $1").replace(/^(.*) Campground$/,"Camping $1");
  return p.full||t("campParkName").replace("{name}",p.name)}
 /* A park whose campgrounds are far apart (Algonquin) is listed once per
    campground area; this is the line that tells the entries apart. */
@@ -2985,6 +2985,8 @@ function accessFacts(a){
  if(a.mat)bits.push(esc(a.mat));
  return bits;
 }
+/* ALBERTA: launches come from the parks guide, so they are a park, not a ramp. */
+function launchType(a){return a.t==="Hand launch"?t("accHand"):t("accPoint")}
 function accessCard(l){
  if(!accessLoaded)return "";
  const within=accessPoints
@@ -3003,10 +3005,10 @@ function accessCard(l){
        heading above a line reading "Boat Launch" says nothing twice, so an
        unnamed site leads with what it actually is. */
     const named=a.n&&a.n!==t("accPoint");
-    return `<div class="accessrow"><div><b>🚤 ${esc(named?a.n:(a.t||t("accPoint")))}</b><span>${
-      esc(named?(a.t||t("accPoint")):t("accUnnamed"))} • ${a.km.toFixed(1)} km ${bearingLabel(l.lat,l.lon,a.lat,a.lon)}${
+    return `<div class="accessrow"><div><b>🚤 ${esc(named?parkFullName({full:a.n}):(a.t||t("accPoint")))}</b><span>${
+      esc(named?launchType(a):t("accUnnamed"))} • ${a.km.toFixed(1)} km ${bearingLabel(l.lat,l.lon,a.lat,a.lon)}${
       facts.length?` • ${facts.join(" • ")}`:""}${ver}</span></div>`+
-     `<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${a.lat},${a.lon}">Directions</a></div>`;
+     `<a target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&destination=${a.at?encodeURIComponent(a.n+", Alberta"):a.lat+","+a.lon}">${t("campDirections")}</a></div>`;
    }).join("")
   :`<p class="setNote">${t("accessNoneNearby").replace("{km}",ACCESS_KM)}</p>`;
  return `<div class="infoCard"><h3>🚤 ${t("nearestAccess")}</h3>${rows}
@@ -6012,7 +6014,7 @@ let allSpotsCollapsed={};
 /* ---- Share a lake (ported from Ontario v7n, mtb-v1m) ---- */
 /* PROTOTYPE: a shared link points back at wherever this copy is hosted. The
    App Store build needs the app's own public address here. */
-const SHARE_BASE=location.protocol.indexOf("http")===0?location.href.split("#")[0].split("?")[0]:"https://richardjallinson.github.io/alberta-stocked-lakes/";
+const SHARE_BASE=location.protocol.indexOf("http")===0?location.href.split("#")[0].split("?")[0]:"https://richardjallinson.github.io/Alberta-Stocked-Lakes/";
 function lakeShareUrl(l){ return SHARE_BASE+"#lake="+encodeURIComponent(l.key); }
 
 function lakeShareText(l){
