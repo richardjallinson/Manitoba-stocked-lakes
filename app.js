@@ -861,7 +861,7 @@ function translateStaticUI(){
  const ox=$("onboardText");if(ox)ox.textContent=t("onboardText");
 }
 
-const APP_VERSION="mtb-v1w";
+const APP_VERSION="mtb-v1x";
 const MB_ANGLERS_GUIDE="https://www.gov.mb.ca/nrnd/fish-wildlife/pubs/fish_wildlife/fish/angling-guide.pdf";
 const MB_FISHING_HOME="https://www.gov.mb.ca/nrnd/fish-wildlife/fish/angling/index.html";
 const MB_CONTAM_FISH="https://www.manitoba.ca/sd/water/lakes-beaches-rivers/contam-fish/index.html";
@@ -4993,7 +4993,7 @@ function planLakeBlock(p,x,today){
  const open=trips.find(tr=>!tr.ended&&tr.lakeKey===l.key),dir=t("lakeCampDirections");
  return `<div class="planLakeBlock"><button type="button" class="planLakeName" data-plansee="${esc(l.key)}"><b>${esc(l.name)}</b>${PLAN_CHEVRON}</button>
   ${a?planRow("🚤",esc(planLaunchName(a.x)),[t("planLaunchKm").replace("{d}",kmLabel(a.km))].concat(accessFacts(a.x)).join(" • "),planLink(planMapsUrl(a.x),dir,planLaunchName(a.x))):""}
-  ${k?planRow("🏕️",esc(parkFullName(k.x)),t("planFromLake").replace("{d}",kmLabel(k.km)),planLink(k.x.url||ONTARIO_PARKS_HOME,t("planBooking"),parkFullName(k.x))):""}
+  ${k?planRow("🏕️",esc(parkFullName(k.x)),t("planFromLake").replace("{d}",kmLabel(k.km)),planLink(k.x.url||PARKS_HOME,t("planBooking"),parkFullName(k.x))):""}
   ${c?planRow("⛺",esc(c.x.name),t("planFromLake").replace("{d}",kmLabel(c.km)),planLink(planMapsUrl(c.x),dir,c.x.name)):""}
   ${planRow("📖",t("planRules"),t("planSeason"),planLink(MB_ANGLERS_GUIDE,t("planOpen"),t("planRules")))}
   ${today>=p.start&&today<=p.end?`<button type="button" class="planGo" data-planstart="${esc(p.id)}" data-lake="${esc(l.key)}">${t(open?"planOpenTrip":"planStartTrip")}</button>`:""}</div>`;
