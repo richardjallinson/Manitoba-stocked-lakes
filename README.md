@@ -38,7 +38,7 @@ Stocking, waterbody and access data are bundled, not fetched.
 
 ## Status
 
-Version **mtb-v1t**. Working end to end on Manitoba data.
+Version **mtb-v1u**. Working end to end on Manitoba data.
 
 Outstanding:
 
